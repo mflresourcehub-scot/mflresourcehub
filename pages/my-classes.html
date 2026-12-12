@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Classes | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/my-classes.css">
+
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../js/classes.js" defer></script>
+    <script src="../js/my-classes.js" defer></script>
+</head>
+
+<body class="dashboard-body"
+      data-role="teacher"
+      data-page="my-classes">
+
+    <header id="dashboard-header"></header>
+
+    <div class="dashboard-layout">
+
+        <aside id="dashboard-sidebar"></aside>
+
+        <main class="dashboard-main">
+
+            <div class="my-classes-page">
+
+                <!-- Page Header -->
+
+                <section class="classes-page-header">
+
+                    <div class="dashboard-welcome">
+                        <h1>My Classes</h1>
+                        <p>Create and manage your classes, organise assignments and monitor pupil progress.</p>
+                    </div>
+
+                    <button type="button"
+                            class="classes-button classes-primary"
+                            id="create-class-button">
+                        <span class="classes-plus">+</span>
+                        Create Class
+                    </button>
+
+                </section>
+
+                <!-- Summary Cards -->
+
+                <section class="classes-summary"
+                         aria-label="Class summary">
+
+                    <article class="class-summary-card summary-blue">
+                        <span class="summary-label">Active Classes</span>
+                        <strong id="active-class-count">0</strong>
+                    </article>
+
+                    <article class="class-summary-card summary-green">
+                        <span class="summary-label">Class Memberships</span>
+                        <strong id="total-pupil-count">0</strong>
+                    </article>
+
+                    <article class="class-summary-card summary-yellow">
+                        <span class="summary-label">Pending Requests</span>
+                        <strong id="pending-request-count">0</strong>
+                    </article>
+
+                    <article class="class-summary-card summary-purple">
+                        <span class="summary-label">Active Assignments</span>
+                        <strong id="active-assignment-count">0</strong>
+                    </article>
+
+                </section>
+
+                <!-- Class Collection -->
+
+                <section class="classes-collection">
+
+                    <div class="classes-navigation">
+
+                        <button type="button"
+                                class="classes-tab active"
+                                data-class-view="active"
+                                aria-pressed="true">
+
+                            Active Classes
+                            <span id="active-tab-count">0</span>
+
+                        </button>
+
+                        <button type="button"
+                                class="classes-tab"
+                                data-class-view="archived"
+                                aria-pressed="false">
+
+                            Archived Classes
+                            <span id="archived-tab-count">0</span>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Search and Sort -->
+
+                    <div class="classes-toolbar">
+
+                        <div class="classes-search-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+
+                            <input type="search"
+                                   id="classes-search"
+                                   placeholder="Search your classes..."
+                                   aria-label="Search your classes">
+
+                        </div>
+
+                        <select id="classes-sort"
+                                aria-label="Sort classes">
+
+                            <option value="recent">Recently Created</option>
+                            <option value="name-asc">Name: A–Z</option>
+                            <option value="name-desc">Name: Z–A</option>
+                            <option value="updated">Recently Updated</option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="classes-status"
+                       class="classes-status"
+                       role="status"
+                       aria-live="polite"
+                       hidden></p>
+
+                    <div class="classes-results-heading">
+
+                        <h2 id="classes-collection-title">Active Classes</h2>
+
+                        <span id="classes-results-count">0 classes</span>
+
+                    </div>
+
+                    <div id="classes-grid"
+                         class="classes-grid"></div>
+
+                    <!-- Empty State -->
+
+                    <div id="classes-empty-state"
+                         class="classes-empty-state"
+                         hidden>
+
+                        <div id="classes-empty-icon"
+                             class="classes-empty-icon"></div>
+
+                        <h2 id="classes-empty-title"></h2>
+
+                        <p id="classes-empty-description"></p>
+
+                        <button type="button"
+                                id="classes-empty-button"
+                                class="classes-button classes-primary">
+
+                            Create Your First Class
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div id="sidebar-overlay"
+         class="sidebar-overlay"
+         hidden></div>
+
+    <!-- Create / Rename Class Dialog -->
+
+    <dialog id="create-class-dialog"
+            class="classes-dialog"
+            aria-labelledby="create-class-title">
+
+        <form id="create-class-form">
+
+            <div class="classes-dialog-header">
+
+                <h2 id="create-class-title">Create a Class</h2>
+
+                <button type="button"
+                        class="classes-close-button"
+                        data-close-class-dialog
+                        aria-label="Close">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="classes-dialog-content">
+
+                <p id="class-form-description">
+                    Give your class a name to get started.
+                </p>
+
+                <label for="class-name">
+                    Class Name <span class="required-mark">*</span>
+                </label>
+
+                <input type="text"
+                       id="class-name"
+                       maxlength="80"
+                       placeholder="e.g. S2 German"
+                       autocomplete="off"
+                       aria-describedby="class-name-error class-name-counter"
+                       required>
+
+                <div class="class-name-footer">
+
+                    <span id="class-name-error"
+                          class="class-name-error"
+                          role="alert"></span>
+
+                    <span id="class-name-counter">0 / 80</span>
+
+                </div>
+
+                <div class="classes-dialog-actions">
+
+                    <button type="button"
+                            class="classes-button classes-secondary"
+                            data-close-class-dialog>
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="class-form-submit"
+                            class="classes-button classes-primary">
+
+                        Create Class
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Management Confirmation Dialog -->
+
+    <dialog id="class-management-dialog"
+            class="classes-dialog"
+            aria-labelledby="management-dialog-title">
+
+        <div class="classes-dialog-header">
+
+            <h2 id="management-dialog-title"></h2>
+
+            <button type="button"
+                    class="classes-close-button"
+                    data-close-management-dialog
+                    aria-label="Close">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <div class="classes-dialog-content">
+
+            <div id="management-warning"
+                 class="management-warning"
+                 hidden></div>
+
+            <p id="management-description"></p>
+
+            <div id="management-class-summary"
+                 class="management-class-summary"></div>
+
+            <div id="management-report-section"
+                 class="management-report-section"
+                 hidden>
+
+                <h3>Keep a copy of your class records</h3>
+
+                <p>
+                    Download a report before permanently deleting this class.
+                </p>
+
+                <button type="button"
+                        id="management-download-report"
+                        class="classes-button classes-secondary">
+
+                    Download Class Report
+
+                </button>
+
+                <p id="management-report-status"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+            <div id="management-delete-confirmation"
+                 class="management-delete-confirmation"
+                 hidden>
+
+                <label>
+                    <input type="checkbox"
+                           id="confirm-permanent-delete">
+
+                    I understand that this action cannot be undone.
+                </label>
+
+            </div>
+
+            <p id="management-error"
+               class="class-name-error"
+               role="alert"></p>
+
+            <div class="classes-dialog-actions">
+
+                <button type="button"
+                        class="classes-button classes-secondary"
+                        data-close-management-dialog>
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        id="management-confirm-button"
+                        class="classes-button classes-primary">
+
+                    Confirm
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- Temporary Development Dialog -->
+
+    <dialog id="development-dialog"
+            class="development-dialog"
+            aria-labelledby="dialog-title">
+
+        <h2 id="dialog-title"></h2>
+
+        <p id="dialog-description">
+            This section is currently under development.
+        </p>
+
+        <form method="dialog">
+
+            <button type="submit"
+                    id="close-dialog"
+                    class="btn btn-primary">
+
+                Close
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

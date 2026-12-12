@@ -1,0 +1,601 @@
+
+/* ==========================
+   Back Navigation
+========================== */
+
+.library-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.library-back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   Search Bar
+========================== */
+
+.results-search {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.results-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    background: #ffffff;
+    color: #000000;
+}
+
+.results-search input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.results-search-button {
+    background: var(--secondary);
+    color: #000000;
+    box-shadow: 0 4px 0 #c9a52c;
+}
+
+.results-search-button:hover {
+    background: #ffe680;
+}
+
+
+/* ==========================
+   Results Layout
+========================== */
+
+.results-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.results-content {
+    min-width: 0;
+}
+
+
+/* ==========================
+   Mobile Filter Toggle
+========================== */
+
+.mobile-filter-toggle {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--secondary);
+    color: #000000;
+    border: 2px solid #e6c449;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #c9a52c;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.mobile-filter-toggle:hover {
+    background: #ffe680;
+}
+
+.filter-toggle-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.filter-toggle-chevron {
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.mobile-filter-toggle[aria-expanded="true"]
+.filter-toggle-chevron {
+    transform: rotate(180deg);
+}
+
+.filter-selection-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 7px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.filter-selection-count[hidden] {
+    display: none;
+}
+
+
+/* ==========================
+   Filter Panel
+========================== */
+
+.filter-panel {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 18px;
+}
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-header h2 {
+    font-size: 1.2rem;
+}
+
+.clear-filters {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.clear-filters:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   Filter Groups
+========================== */
+
+.filter-group {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.filter-group summary {
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.filter-option input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.filter-option span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================
+   Mobile Filter Done Button
+========================== */
+
+.mobile-filter-done {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: var(--primary);
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.mobile-filter-done:hover {
+    background: var(--primary-dark);
+}
+
+
+/* ==========================
+   Results Toolbar
+========================== */
+
+.results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#results-count {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.sort-control select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    color: #000000;
+}
+
+
+/* ==========================
+   Active Filter Tags
+========================== */
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.active-filters:empty {
+    display: none;
+}
+
+.active-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: #e6edff;
+    color: #2442b5;
+    border: 1px solid #9bb1f5;
+    border-radius: 20px;
+    font-family: var(--font-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.active-filter:hover {
+    background: #d6e2ff;
+}
+
+
+/* ==========================
+   Resource Grid
+========================== */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* ==========================
+   Resource Cards
+========================== */
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resource-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(30, 50, 90, 0.12);
+}
+
+.resource-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    background: var(--card-background, #e6edff);
+}
+
+.resource-thumbnail svg {
+    width: 48px;
+    height: 48px;
+    color: #263348;
+}
+
+.resource-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+    padding: 18px;
+}
+
+.resource-meta {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.resource-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.resource-description {
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+
+/* ==========================
+   Resource Type Tags
+========================== */
+
+.resource-type-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.resource-type-tag {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+}
+
+
+/* ==========================
+   Resource Card Footer
+========================== */
+
+.resource-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 5px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.resource-access {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.access-free {
+    background: #d8f8ee;
+    color: #176b52;
+}
+
+.access-premium {
+    background: #fff2b9;
+    color: #805b00;
+}
+
+.resource-open {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.resource-open:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   Empty Results
+========================== */
+
+.no-results {
+    padding: 45px 20px;
+    text-align: center;
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+}
+
+.no-results[hidden] {
+    display: none;
+}
+
+.no-results h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.no-results p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================
+   Responsive Layout
+========================== */
+
+@media (min-width: 1550px) {
+
+    .resource-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1150px) {
+
+    .results-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================
+   Tablet and Narrow Windows
+========================== */
+
+@media (max-width: 900px) {
+
+    .results-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .mobile-filter-toggle {
+        display: flex;
+    }
+
+    .filter-panel {
+        display: none;
+    }
+
+    .filter-panel.mobile-filters-open {
+        display: block;
+    }
+
+    .mobile-filter-done {
+        display: flex;
+    }
+
+    .resource-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================
+   Mobile Phones
+========================== */
+
+@media (max-width: 550px) {
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-search {
+        flex-direction: column;
+    }
+
+    .resource-thumbnail {
+        height: 100px;
+    }
+
+    .filter-panel {
+        padding: 16px;
+    }
+
+    .mobile-filter-toggle {
+        padding: 12px 15px;
+    }
+
+    .filter-option {
+        font-size: 0.9rem;
+        min-height: 28px;
+    }
+
+    .filter-option input {
+        width: 18px;
+        height: 18px;
+    }
+
+}
+
+
+/* ==========================
+   Reduced Motion
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resource-card,
+    .mobile-filter-toggle,
+    .filter-toggle-chevron {
+        transition: none;
+    }
+
+}

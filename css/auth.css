@@ -1,0 +1,265 @@
+
+/* ==========================
+   Authentication Page
+========================== */
+
+.auth-page {
+    min-height: calc(100vh - 75px);
+
+    background: linear-gradient(
+        115deg,
+        #3155D9,
+        #14B8A6
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px 20px;
+}
+
+
+/* ==========================
+   Authentication Card
+========================== */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: white;
+
+    padding: 35px;
+    border-radius: 24px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+
+/* ==========================
+   Hub Icon
+========================== */
+
+.auth-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 15px;
+
+    background: var(--secondary);
+    color: #000000;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-icon svg {
+    width: 45px;
+    height: 45px;
+}
+
+
+/* ==========================
+   Heading and Introduction
+========================== */
+
+.auth-card h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000000;
+
+    margin-bottom: 5px;
+}
+
+.auth-intro {
+    color: #64748b;
+    font-size: 0.95rem;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==========================
+   Form
+========================== */
+
+.auth-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+
+    background: #ffffff;
+    color: #000000;
+
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* ==========================
+   Form Options
+========================== */
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+.auth-text-button {
+    background: none;
+    border: none;
+
+    color: var(--primary);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.auth-text-button:disabled {
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+
+/* ==========================
+   Sign-in Button
+========================== */
+
+.auth-submit {
+    width: 100%;
+
+    background: var(--secondary);
+    color: #000000;
+
+    padding: 13px 20px;
+
+    font-size: 1rem;
+
+    box-shadow: 0 4px 0 #c9a52c;
+}
+
+.auth-submit:hover {
+    background: #ffe680;
+    box-shadow: 0 7px 0 #c9a52c;
+}
+
+.auth-submit:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #c9a52c;
+}
+
+
+/* ==========================
+   Prototype Message
+========================== */
+
+.auth-message {
+    margin-top: 20px;
+
+    font-size: 0.85rem;
+    color: #475569;
+
+    text-align: center;
+}
+
+
+/* ==========================
+   Divider
+========================== */
+
+.auth-divider {
+    width: 100%;
+
+    border-top: 2px solid #e2e8f0;
+
+    margin: 28px 0 20px;
+}
+
+
+/* ==========================
+   Account Registration
+========================== */
+
+.auth-register {
+    text-align: center;
+}
+
+.auth-register p {
+    font-size: 0.9rem;
+
+    margin-bottom: 5px;
+}
+
+.auth-register a {
+    color: var(--primary);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.auth-register a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   Responsive Design
+========================== */
+
+@media (max-width: 480px) {
+
+    .auth-page {
+        padding: 25px 15px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-card h1 {
+        font-size: 1.75rem;
+    }
+
+}

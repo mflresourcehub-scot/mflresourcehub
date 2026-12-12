@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Login | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+
+        <section class="auth-card">
+
+            <!-- Teacher Hub Icon -->
+
+            <div class="auth-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3"
+                          width="18" height="13" rx="2"/>
+
+                    <path d="M12 16v5"/>
+                    <path d="M8 21h8"/>
+                    <path d="m7 11 3-3 3 3 4-5"/>
+
+                </svg>
+
+            </div>
+
+            <!-- Page Heading -->
+
+            <h1>Teacher Hub</h1>
+
+            <p class="auth-intro">
+                Welcome back! Sign in to your account.
+            </p>
+
+            <!-- Login Form -->
+
+            <form class="auth-form"
+                  onsubmit="event.preventDefault();
+                  document.getElementById('login-message').hidden = false;">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email address"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <div class="form-options">
+
+                    <button type="button"
+                            class="auth-text-button"
+                            disabled>
+                        Forgot password?
+                    </button>
+
+                </div>
+
+                <button type="submit"
+                        class="btn auth-submit">
+
+                    Sign in
+
+                </button>
+
+                <p id="login-message"
+                   class="auth-message"
+                   role="status"
+                   hidden>
+                    Account authentication is not yet available.
+                </p>
+
+            </form>
+
+            <!-- Account Registration -->
+
+            <div class="auth-divider"></div>
+
+            <div class="auth-register">
+
+                <p>New to MFL Resource Hub?</p>
+
+                <a href="signup.html">
+                    Create a Free Account
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

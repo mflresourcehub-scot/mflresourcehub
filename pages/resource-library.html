@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resource Library | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/resource-library.css">
+
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../js/resource-library.js" defer></script>
+
+</head>
+
+<body class="dashboard-body"
+      data-role="teacher"
+      data-page="resource-library">
+
+    <header id="dashboard-header"></header>
+
+    <div class="dashboard-layout">
+
+        <aside id="dashboard-sidebar"></aside>
+
+        <main class="dashboard-main">
+
+            <section class="dashboard-welcome">
+
+                <h1>Resource Library</h1>
+
+                <p>
+                    Discover resources to support your
+                    language teaching.
+                </p>
+
+            </section>
+
+            <!-- Search Bar -->
+
+            <form class="library-search"
+                  id="library-search-form"
+                  role="search">
+
+                <input type="search"
+                       id="library-search-input"
+                       aria-label="Search all resources"
+                       placeholder="Search all resources...">
+
+                <button type="submit"
+                        class="btn library-search-button">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
+
+                        <circle cx="10" cy="10" r="7"/>
+                        <path d="m15 15 6 6"/>
+
+                    </svg>
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <!-- Browse by Category -->
+
+            <section class="library-section">
+
+                <h2>Browse by Category</h2>
+
+                <div class="library-grid category-grid"
+                     id="category-grid">
+                </div>
+
+            </section>
+
+            <!-- Browse by Language -->
+
+            <section class="library-section">
+
+                <h2>Browse by Language</h2>
+
+                <div class="library-grid language-grid"
+                     id="language-grid">
+                </div>
+
+            </section>
+
+            <!-- Browse by Skill -->
+
+            <section class="library-section">
+
+                <h2>Browse by Skill</h2>
+
+                <div class="library-grid skill-grid"
+                     id="skill-grid">
+                </div>
+
+            </section>
+
+            <!-- Browse by Context -->
+
+            <section class="library-section">
+
+                <h2>Browse by Context</h2>
+
+                <div class="library-grid context-grid"
+                     id="context-grid">
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="sidebar-overlay"
+         class="sidebar-overlay"
+         hidden>
+    </div>
+
+    <dialog id="development-dialog"
+            class="development-dialog">
+
+        <h2 id="dialog-title"></h2>
+
+        <p id="dialog-description">
+            This section is currently under development.
+        </p>
+
+        <form method="dialog">
+
+            <button class="btn btn-primary">
+                Close
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

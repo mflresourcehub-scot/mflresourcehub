@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Registration | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/register.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+
+        <section class="auth-card register-card">
+
+            <!-- Teacher Icon -->
+
+            <div class="auth-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3"
+                          width="18" height="13" rx="2"/>
+
+                    <path d="M12 16v5"/>
+                    <path d="M8 21h8"/>
+                    <path d="m7 11 3-3 3 3 4-5"/>
+
+                </svg>
+
+            </div>
+
+            <!-- Heading -->
+
+            <h1>Create a Teacher Account</h1>
+
+            <p class="auth-intro">
+                Join MFL Resource Hub for free.
+            </p>
+
+            <!-- Registration Form -->
+
+            <form class="auth-form" id="registration-form">
+
+                <!-- Teacher Name -->
+
+                <div class="form-group">
+
+                    <label for="teacher-name">
+                        Teacher name
+                    </label>
+
+                    <input type="text"
+                           id="teacher-name"
+                           placeholder="e.g. Mrs Smith"
+                           maxlength="100"
+                           required>
+
+                    <p class="password-hint">
+                        This is the name your pupils will see.
+                    </p>
+
+                </div>
+
+                <!-- Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email address"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="15"
+                           required>
+
+                    <p class="password-hint">
+                        Use at least 15 characters.
+                    </p>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm password
+                    </label>
+
+                    <input type="password"
+                           id="confirm-password"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- Terms and Conditions -->
+
+                <div class="terms-group">
+
+                    <input type="checkbox"
+                           id="terms"
+                           required>
+
+                    <label for="terms">
+
+                        I agree to the
+
+                        <button type="button"
+                                class="legal-link"
+                                onclick="showLegalMessage('Terms and Conditions')">
+                            Terms and Conditions.
+                        </button>
+
+                    </label>
+
+                </div>
+
+                <!-- Privacy Notice -->
+
+                <p class="privacy-text">
+
+                    Read our
+
+                    <button type="button"
+                            class="legal-link"
+                            onclick="showLegalMessage('Privacy Notice')">
+                        Privacy Notice
+                    </button>
+
+                    to understand how we handle your
+                    personal information.
+
+                </p>
+
+                <!-- Submit Button -->
+
+                <button type="submit"
+                        class="btn auth-submit">
+
+                    Create a Free Account
+
+                </button>
+
+                <!-- Feedback -->
+
+                <p id="registration-message"
+                   class="auth-message"
+                   role="status"
+                   hidden>
+                </p>
+
+            </form>
+
+            <!-- Existing Account -->
+
+            <div class="auth-divider"></div>
+
+            <div class="auth-register">
+
+                <p>Already have an account?</p>
+
+                <a href="teacher-login.html">
+                    Sign in
+                </a>
+
+            </div>
+
+            <!-- Back Link -->
+
+            <a href="signup.html" class="back-link">
+
+                ← Choose a different account type
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const form =
+            document.getElementById("registration-form");
+
+        const message =
+            document.getElementById("registration-message");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const teacherName =
+                document.getElementById("teacher-name").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirm-password").value;
+
+            message.hidden = false;
+
+            message.className =
+                "auth-message error-message";
+
+            if (!teacherName) {
+
+                message.textContent =
+                    "Please enter your teacher name.";
+
+                return;
+
+            }
+
+            if (password !== confirmPassword) {
+
+                message.textContent =
+                    "Your passwords do not match.";
+
+                return;
+
+            }
+
+            message.textContent =
+                "This is a demonstration. No account has been created.";
+
+            message.className =
+                "auth-message";
+
+            form.reset();
+
+        });
+
+        function showLegalMessage(documentName) {
+
+            message.textContent =
+                documentName +
+                " will be available before the website launches.";
+
+            message.className =
+                "auth-message";
+
+            message.hidden = false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

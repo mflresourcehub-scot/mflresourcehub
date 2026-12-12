@@ -1,0 +1,169 @@
+
+/* ==========================
+   Registration Card
+========================== */
+
+.signup-card {
+    max-width: 650px;
+}
+
+
+/* ==========================
+   Account Options
+========================== */
+
+.account-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin-top: 25px;
+}
+
+
+/* ==========================
+   Account Selection Buttons
+========================== */
+
+.account-option {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 210px;
+
+    padding: 25px 18px;
+
+    background: var(--secondary);
+    color: #000000;
+
+    border: none;
+    border-radius: 18px;
+
+    font-family: var(--font-main);
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #c9a52c;
+
+    transition: background 0.2s,
+                transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.account-option:hover {
+    background: #ffe680;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 0 #c9a52c;
+}
+
+.account-option:active {
+    transform: translateY(3px);
+
+    box-shadow: 0 2px 0 #c9a52c;
+}
+
+
+/* ==========================
+   Account Icons
+========================== */
+
+.account-option svg {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================
+   Account Text
+========================== */
+
+.account-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+.account-description {
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    max-width: 220px;
+}
+
+
+/* ==========================
+   Existing Account Links
+========================== */
+
+.signin-links {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 8px;
+}
+
+.signin-links span {
+    color: #94a3b8;
+}
+
+
+/* ==========================
+   Responsive Design
+========================== */
+
+@media (max-width: 550px) {
+
+    .account-options {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .account-option {
+        min-height: 180px;
+
+        padding: 20px;
+    }
+
+    .signup-card h1 {
+        font-size: 1.75rem;
+    }
+
+    .account-option svg {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+
+/* ==========================
+   Accessibility
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .account-option {
+        transition: none;
+    }
+
+}

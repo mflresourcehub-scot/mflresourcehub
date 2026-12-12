@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Resources | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/my-resources.css">
+
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../data/resources.js" defer></script>
+    <script src="../js/saved-resources.js" defer></script>
+    <script src="../js/folders.js" defer></script>
+    <script src="../js/my-resources.js" defer></script>
+</head>
+
+<body class="dashboard-body"
+      data-role="teacher"
+      data-page="my-resources">
+
+    <header id="dashboard-header"></header>
+
+    <div class="dashboard-layout">
+
+        <aside id="dashboard-sidebar"></aside>
+
+        <main class="dashboard-main">
+
+            <section class="dashboard-welcome">
+                <h1>My Resources</h1>
+                <p>Organise and manage your teaching resources.</p>
+            </section>
+
+            <!-- Toolbar -->
+
+            <section class="my-resources-toolbar">
+
+                <div class="my-resources-search">
+
+                    <input
+                        type="search"
+                        id="my-resources-search"
+                        placeholder="Search my resources..."
+                        aria-label="Search my resources">
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="new-folder-button">
+
+                    + New Folder
+
+                </button>
+
+            </section>
+
+            <!-- Mobile Collection Toggle -->
+
+            <button
+                type="button"
+                id="mobile-collection-toggle"
+                class="mobile-collection-toggle"
+                aria-expanded="false"
+                aria-controls="collection-sidebar">
+
+                <span class="collection-toggle-label">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+
+                    </svg>
+
+                    <span>My Collection</span>
+
+                </span>
+
+                <svg class="collection-toggle-chevron"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m6 9 6 6 6-6"/>
+
+                </svg>
+
+            </button>
+
+            <!-- Main Collection Layout -->
+
+            <div class="my-resources-layout"
+                 id="my-resources-layout">
+
+                <!-- Collection Sidebar -->
+
+                <aside class="collection-sidebar"
+                       id="collection-sidebar">
+
+                    <h2>My Collection</h2>
+
+                    <nav class="collection-navigation"
+                         aria-label="Resource collection">
+
+                        <button
+                            type="button"
+                            class="collection-link active"
+                            data-collection="all">
+
+                            All Resources
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="collection-link"
+                            data-collection="favourites">
+
+                            Favourites
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="collection-link"
+                            data-collection="created">
+
+                            Created by Me
+
+                        </button>
+
+                    </nav>
+
+                    <!-- Folders -->
+
+                    <div class="folder-section">
+
+                        <div class="folder-section-heading">
+
+                            <h2>My Folders</h2>
+
+                            <button
+                                type="button"
+                                id="add-folder-button"
+                                aria-label="Create folder">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                        <div id="folder-tree">
+
+                            <p class="folder-empty-message">
+
+                                No folders created yet.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mobile Done Button -->
+
+                    <div class="mobile-collection-footer">
+
+                        <button
+                            type="button"
+                            id="mobile-collection-done"
+                            class="btn btn-primary">
+
+                            Done
+
+                        </button>
+
+                    </div>
+
+                </aside>
+
+                <!-- Collection Content -->
+
+                <section class="collection-content">
+
+                    <div class="collection-heading">
+
+                        <div>
+
+                            <h2 id="collection-title">
+
+                                All Resources
+
+                            </h2>
+
+                            <p id="collection-count"
+                               aria-live="polite">
+
+                                0 saved resources
+
+                            </p>
+
+                        </div>
+
+                        <select
+                            id="collection-sort"
+                            aria-label="Sort saved resources">
+
+                            <option value="recent">
+
+                                Recently saved
+
+                            </option>
+
+                            <option value="az">
+
+                                Title A–Z
+
+                            </option>
+
+                            <option value="za">
+
+                                Title Z–A
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Folder Breadcrumbs -->
+
+                    <div id="collection-breadcrumbs"
+                         class="collection-breadcrumbs">
+                    </div>
+
+                    <!-- Collection Status -->
+
+                    <p id="collection-status"
+                       class="collection-status"
+                       role="status"
+                       hidden>
+                    </p>
+
+                    <!-- Resource Grid -->
+
+                    <div id="saved-resource-grid"
+                         class="saved-resource-grid">
+                    </div>
+
+                    <!-- Empty Collection -->
+
+                    <div id="collection-empty-state"
+                         class="collection-empty-state">
+
+                        <div class="empty-state-icon">
+
+                            ☆
+
+                        </div>
+
+                        <h3>Your collection is empty</h3>
+
+                        <p>
+
+                            Save resources from the Resource
+                            Library to build your personal collection.
+
+                        </p>
+
+                        <a href="resource-library.html"
+                           class="btn btn-primary">
+
+                            Browse Resource Library
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         Dashboard Overlay
+    ======================================= -->
+
+    <div id="sidebar-overlay"
+         class="sidebar-overlay"
+         hidden>
+    </div>
+
+
+    <!-- ======================================
+         Development Dialog
+    ======================================= -->
+
+    <dialog id="development-dialog"
+            class="development-dialog">
+
+        <h2 id="dialog-title"></h2>
+
+        <p id="dialog-description">
+
+            This section is currently under development.
+
+        </p>
+
+        <form method="dialog">
+
+            <button class="btn btn-primary">
+
+                Close
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+         Remove Resource Dialog
+    ======================================= -->
+
+    <dialog id="remove-resource-dialog"
+            class="remove-resource-dialog"
+            aria-labelledby="remove-resource-heading">
+
+        <h2 id="remove-resource-heading">
+
+            Remove Resource?
+
+        </h2>
+
+        <p id="remove-resource-description"></p>
+
+        <p class="remove-resource-note">
+
+            This will only remove the resource from your
+            personal collection. The original resource
+            will remain in the Resource Library.
+
+        </p>
+
+        <form method="dialog"
+              class="remove-dialog-actions">
+
+            <button
+                type="submit"
+                value="cancel"
+                class="btn cancel-remove-button"
+                autofocus>
+
+                Cancel
+
+            </button>
+
+            <button
+                type="submit"
+                value="remove"
+                class="btn confirm-remove-button">
+
+                Remove Resource
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+         Create Folder Dialog
+    ======================================= -->
+
+    <dialog id="create-folder-dialog"
+            class="create-folder-dialog"
+            aria-labelledby="create-folder-heading">
+
+        <div class="folder-dialog-header">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <path d="M12 10v7M8.5 13.5h7"/>
+
+            </svg>
+
+            <h2 id="create-folder-heading">
+
+                Create New Folder
+
+            </h2>
+
+        </div>
+
+        <form id="create-folder-form"
+              class="create-folder-form"
+              novalidate>
+
+            <div class="folder-form-field">
+
+                <label for="folder-name">
+
+                    Folder name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="folder-name"
+                    name="folderName"
+                    placeholder="e.g. National 5 German"
+                    maxlength="80"
+                    aria-describedby="folder-name-count folder-form-error"
+                    autocomplete="off"
+                    required
+                    autofocus>
+
+                <span id="folder-name-count"
+                      class="folder-name-count">
+
+                    0/80 characters
+
+                </span>
+
+            </div>
+
+            <div class="folder-form-field">
+
+                <label for="folder-parent">
+
+                    Folder location
+
+                </label>
+
+                <select id="folder-parent"
+                        name="folderParent">
+
+                    <option value="">
+
+                        My Folders (top level)
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p class="folder-form-help">
+
+                Select an existing folder to create a
+                subfolder, or choose My Folders to
+                create a top-level folder.
+
+            </p>
+
+            <p id="folder-form-error"
+               class="folder-form-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="folder-dialog-actions">
+
+                <button
+                    type="button"
+                    id="cancel-folder-button"
+                    class="btn cancel-remove-button">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirm-folder-button"
+                    class="btn btn-primary">
+
+                    Create Folder
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+         Rename Folder Dialog
+    ======================================= -->
+
+    <dialog id="rename-folder-dialog"
+            class="create-folder-dialog folder-management-dialog"
+            aria-labelledby="rename-folder-heading">
+
+        <div class="folder-dialog-header">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="m16 3 5 5"/>
+                <path d="M4 15 16 3a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L9 20l-6 1z"/>
+
+            </svg>
+
+            <h2 id="rename-folder-heading">
+
+                Rename Folder
+
+            </h2>
+
+        </div>
+
+        <form id="rename-folder-form"
+              class="create-folder-form"
+              novalidate>
+
+            <div class="folder-form-field">
+
+                <label for="rename-folder-name">
+
+                    Folder name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="rename-folder-name"
+                    name="folderName"
+                    maxlength="80"
+                    autocomplete="off"
+                    aria-describedby="rename-folder-name-count rename-folder-error"
+                    required
+                    autofocus>
+
+                <span id="rename-folder-name-count"
+                      class="folder-name-count">
+
+                    0/80 characters
+
+                </span>
+
+            </div>
+
+            <p class="folder-form-help">
+
+                Renaming this folder will not affect
+                its subfolders or saved resources.
+
+            </p>
+
+            <p id="rename-folder-error"
+               class="folder-form-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="folder-dialog-actions">
+
+                <button
+                    type="button"
+                    id="cancel-rename-folder-button"
+                    class="btn cancel-remove-button">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirm-rename-folder-button"
+                    class="btn btn-primary">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+         Move Folder Dialog
+    ======================================= -->
+
+    <dialog id="move-folder-dialog"
+            class="create-folder-dialog folder-management-dialog"
+            aria-labelledby="move-folder-heading">
+
+        <div class="folder-dialog-header">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+                <path d="M2 12h12"/>
+                <path d="m10 8 4 4-4 4"/>
+
+            </svg>
+
+            <h2 id="move-folder-heading">
+
+                Move Folder
+
+            </h2>
+
+        </div>
+
+        <form id="move-folder-form"
+              class="create-folder-form"
+              novalidate>
+
+            <!-- Current Folder -->
+
+            <div class="folder-management-summary">
+
+                <span class="folder-summary-label">
+
+                    Moving folder
+
+                </span>
+
+                <div class="folder-summary-name">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+
+                    </svg>
+
+                    <strong id="move-folder-name"></strong>
+
+                </div>
+
+                <p class="folder-current-location">
+
+                    Current location:
+
+                    <span id="move-folder-current-location"></span>
+
+                </p>
+
+            </div>
+
+            <!-- Destination -->
+
+            <div class="folder-form-field">
+
+                <label for="move-folder-destination">
+
+                    New location
+
+                </label>
+
+                <select
+                    id="move-folder-destination"
+                    name="folderDestination"
+                    aria-describedby="move-folder-help move-folder-error"
+                    autofocus>
+
+                    <option value="">
+
+                        My Folders (top level)
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p id="move-folder-help"
+               class="folder-form-help">
+
+                All subfolders and resources will
+                move with this folder.
+
+            </p>
+
+            <p id="move-folder-error"
+               class="folder-form-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="folder-dialog-actions">
+
+                <button
+                    type="button"
+                    id="cancel-move-folder-button"
+                    class="btn cancel-remove-button">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirm-move-folder-button"
+                    class="btn btn-primary">
+
+                    Move Folder
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ======================================
+         Delete Folder Dialog
+    ======================================= -->
+
+    <dialog id="delete-folder-dialog"
+            class="create-folder-dialog folder-management-dialog"
+            aria-labelledby="delete-folder-heading"
+            aria-describedby="delete-folder-description delete-folder-warning">
+
+        <div class="folder-dialog-header">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 6h18"/>
+                <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+                <path d="m5 6 1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14"/>
+                <path d="M10 10v7M14 10v7"/>
+
+            </svg>
+
+            <h2 id="delete-folder-heading">
+
+                Delete Folder?
+
+            </h2>
+
+        </div>
+
+        <form id="delete-folder-form"
+              class="create-folder-form">
+
+            <p id="delete-folder-description"
+               class="delete-folder-description">
+
+                Are you sure you want to delete
+
+                <strong id="delete-folder-name"></strong>?
+
+            </p>
+
+            <!-- Deletion Summary -->
+
+            <div class="folder-deletion-summary">
+
+                <!-- Subfolder Count -->
+
+                <div id="delete-folder-descendants-row"
+                     class="folder-deletion-summary-row"
+                     hidden>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+
+                    </svg>
+
+                    <span id="delete-folder-descendants"></span>
+
+                </div>
+
+                <!-- Saved Resources Protection -->
+
+                <div class="folder-deletion-summary-row">
+
+                    <svg class="folder-protection-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="m8 12 3 3 5-6"/>
+
+                    </svg>
+
+                    <span>
+
+                        Saved resources will remain in
+                        My Resources.
+
+                    </span>
+
+                </div>
+
+                <!-- Favourites Protection -->
+
+                <div class="folder-deletion-summary-row">
+
+                    <svg class="folder-protection-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="m8 12 3 3 5-6"/>
+
+                    </svg>
+
+                    <span>
+
+                        Favourites will not be affected.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Permanent Deletion Warning -->
+
+            <p id="delete-folder-warning"
+               class="delete-folder-warning">
+
+                This folder structure cannot be
+                recovered once deleted.
+
+            </p>
+
+            <p id="delete-folder-error"
+               class="folder-form-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="folder-dialog-actions">
+
+                <button
+                    type="button"
+                    id="cancel-delete-folder-button"
+                    class="btn cancel-remove-button"
+                    autofocus>
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirm-delete-folder-button"
+                    class="btn confirm-remove-button">
+
+                    Delete Folder
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

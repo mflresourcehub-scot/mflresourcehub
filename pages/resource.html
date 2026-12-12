@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resource | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/resource.css">
+
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../data/resources.js" defer></script>
+    <script src="../js/saved-resources.js" defer></script>
+    <script src="../js/resource.js" defer></script>
+
+</head>
+
+<body class="dashboard-body"
+      data-role="teacher"
+      data-page="resource-library">
+
+    <header id="dashboard-header"></header>
+
+    <div class="dashboard-layout">
+
+        <aside id="dashboard-sidebar"></aside>
+
+        <main class="dashboard-main">
+
+            <a href="resource-results.html"
+               id="back-to-results"
+               class="resource-back-link">
+
+                ← Back to resources
+
+            </a>
+
+            <div id="resource-page">
+
+                <p>Loading resource...</p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div id="sidebar-overlay"
+         class="sidebar-overlay"
+         hidden>
+    </div>
+
+    <dialog id="development-dialog"
+            class="development-dialog">
+
+        <h2 id="dialog-title"></h2>
+
+        <p id="dialog-description">
+            This section is currently under development.
+        </p>
+
+        <form method="dialog">
+
+            <button class="btn btn-primary">
+                Close
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

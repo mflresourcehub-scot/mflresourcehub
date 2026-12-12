@@ -1,0 +1,275 @@
+
+/* ==========================
+   Resource Library Search
+========================== */
+
+.library-search {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.library-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 20px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: #000000;
+}
+
+.library-search input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.library-search-button {
+    display: flex;
+    gap: 10px;
+    background: var(--secondary);
+    color: #000000;
+    box-shadow: 0 4px 0 #c9a52c;
+}
+
+.library-search-button:hover {
+    background: #ffe680;
+}
+
+.library-search-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==========================
+   Library Sections
+========================== */
+
+.library-section {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.library-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.library-section h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+
+/* ==========================
+   Library Grids
+========================== */
+
+.library-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.category-grid,
+.skill-grid,
+.context-grid {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.language-grid {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+
+/* ==========================
+   Shortcut Cards
+========================== */
+
+.library-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 130px;
+    padding: 20px 12px;
+
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+
+    background: var(--card-background);
+    color: #000000;
+
+    font-family: var(--font-main);
+    text-align: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 var(--card-border);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.library-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 0 var(--card-border);
+}
+
+.library-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--card-border);
+}
+
+.library-card-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.library-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.library-card-icon svg {
+    width: 38px;
+    height: 38px;
+    color: #263348;
+}
+
+
+/* ==========================
+   All Resources Card
+========================== */
+
+.card-all {
+    --card-background: #3155d9;
+    --card-border: #2442b5;
+
+    color: #ffffff;
+}
+
+.card-all .library-card-icon svg {
+    color: #ffffff;
+}
+
+
+/* ==========================
+   Language Cards
+========================== */
+
+.card-language {
+    --card-background: #ffffff;
+    --card-border: #dbe2ee;
+
+    min-height: 115px;
+}
+
+.language-flag {
+    width: 54px;
+    height: 36px;
+    border: 1px solid #dbe2ee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.language-flag svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================
+   Skill and Context Cards
+========================== */
+
+.skill-grid .library-card,
+.context-grid .library-card {
+    min-height: 115px;
+}
+
+
+/* ==========================
+   Tablets
+========================== */
+
+@media (max-width: 1100px) {
+
+    .category-grid,
+    .skill-grid,
+    .context-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================
+   Mobile Devices
+========================== */
+
+@media (max-width: 550px) {
+
+    .library-grid {
+        gap: 12px;
+    }
+
+    .library-card {
+        min-height: 115px;
+        padding: 15px 8px;
+    }
+
+    .library-card-title {
+        font-size: 0.85rem;
+    }
+
+    .library-card-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .library-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .language-grid {
+        gap: 10px;
+    }
+
+    .language-flag {
+        width: 42px;
+        height: 28px;
+    }
+
+    .library-search {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ==========================
+   Accessibility
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .library-card {
+        transition: none;
+    }
+
+}

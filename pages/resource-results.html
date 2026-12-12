@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Resources | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/resource-results.css">
+
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../data/resources.js" defer></script>
+    <script src="../js/resource-results.js" defer></script>
+
+</head>
+
+<body class="dashboard-body"
+      data-role="teacher"
+      data-page="resource-library">
+
+    <header id="dashboard-header"></header>
+
+    <div class="dashboard-layout">
+
+        <aside id="dashboard-sidebar"></aside>
+
+        <main class="dashboard-main">
+
+            <!-- Back to Resource Library -->
+
+            <a href="resource-library.html"
+               class="library-back-link">
+
+                <span aria-hidden="true">←</span>
+
+                Resource Library
+
+            </a>
+
+
+            <!-- Page Heading -->
+
+            <section class="dashboard-welcome">
+
+                <h1>Browse Resources</h1>
+
+                <p>
+                    Find the perfect resources for your lessons.
+                </p>
+
+            </section>
+
+
+            <!-- Search Bar -->
+
+            <form class="results-search"
+                  id="results-search-form"
+                  role="search">
+
+                <input type="search"
+                       id="results-search-input"
+                       placeholder="Search all resources..."
+                       aria-label="Search resources">
+
+                <button type="submit"
+                        class="btn results-search-button">
+
+                    Search
+
+                </button>
+
+            </form>
+
+
+            <!-- Main Results Layout -->
+
+            <div class="results-layout">
+
+
+                <!-- Responsive Filter Toggle -->
+
+                <button type="button"
+                        class="mobile-filter-toggle"
+                        id="mobile-filter-toggle"
+                        aria-expanded="false"
+                        aria-controls="resource-filter-panel">
+
+                    <svg class="filter-toggle-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M4 7h16"/>
+                        <path d="M4 12h16"/>
+                        <path d="M4 17h16"/>
+
+                        <circle cx="8" cy="7" r="2"
+                                fill="currentColor"/>
+
+                        <circle cx="16" cy="12" r="2"
+                                fill="currentColor"/>
+
+                        <circle cx="10" cy="17" r="2"
+                                fill="currentColor"/>
+
+                    </svg>
+
+                    <span id="filter-toggle-label">
+                        Show Filters
+                    </span>
+
+                    <span id="filter-selection-count"
+                          class="filter-selection-count"
+                          hidden>
+                        0
+                    </span>
+
+                    <svg class="filter-toggle-chevron"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="m6 9 6 6 6-6"/>
+
+                    </svg>
+
+                </button>
+
+
+                <!-- Filters -->
+
+                <aside class="filter-panel"
+                       id="resource-filter-panel"
+                       aria-label="Resource filters">
+
+                    <div class="filter-header">
+
+                        <h2>Filters</h2>
+
+                        <button type="button"
+                                id="clear-filters"
+                                class="clear-filters">
+
+                            Clear all
+
+                        </button>
+
+                    </div>
+
+                    <div id="filter-groups"></div>
+
+
+                    <!-- Mobile Done Button -->
+
+                    <button type="button"
+                            class="btn mobile-filter-done"
+                            id="mobile-filter-done">
+
+                        Done
+
+                    </button>
+
+                </aside>
+
+
+                <!-- Search Results -->
+
+                <section class="results-content"
+                         aria-label="Search results">
+
+                    <div class="results-toolbar">
+
+                        <p id="results-count"
+                           aria-live="polite">
+
+                            Loading resources...
+
+                        </p>
+
+                        <div class="sort-control">
+
+                            <label for="results-sort">
+
+                                Sort by:
+
+                            </label>
+
+                            <select id="results-sort">
+
+                                <option value="default">
+                                    Default
+                                </option>
+
+                                <option value="az">
+                                    Title A–Z
+                                </option>
+
+                                <option value="za">
+                                    Title Z–A
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Active Filters -->
+
+                    <div id="active-filters"
+                         class="active-filters">
+                    </div>
+
+
+                    <!-- Resource Cards -->
+
+                    <div id="resource-grid"
+                         class="resource-grid">
+                    </div>
+
+
+                    <!-- No Results Message -->
+
+                    <div id="no-results"
+                         class="no-results"
+                         hidden>
+
+                        <h2>No matching resources</h2>
+
+                        <p>
+                            Try changing your search
+                            or removing some filters.
+                        </p>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="reset-search">
+
+                            Clear all filters
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Mobile Navigation Overlay -->
+
+    <div id="sidebar-overlay"
+         class="sidebar-overlay"
+         hidden>
+    </div>
+
+
+    <!-- Temporary Development Dialog -->
+
+    <dialog id="development-dialog"
+            class="development-dialog">
+
+        <h2 id="dialog-title"></h2>
+
+        <p id="dialog-description">
+            This section is currently under development.
+        </p>
+
+        <form method="dialog">
+
+            <button class="btn btn-primary">
+                Close
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

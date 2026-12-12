@@ -1,0 +1,836 @@
+
+/* ==========================================
+   My Classes Page
+========================================== */
+
+.my-classes-page {
+    width: 100%;
+    min-width: 0;
+    color: #202020;
+}
+
+.my-classes-page *,
+.classes-dialog * {
+    box-sizing: border-box;
+}
+
+.my-classes-page [hidden],
+.classes-dialog [hidden] {
+    display: none !important;
+}
+
+.classes-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.classes-page-header .dashboard-welcome {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.classes-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    min-height: 44px;
+    border: 2px solid #202020;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, box-shadow .15s;
+}
+
+.classes-button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.classes-primary {
+    background: #3155d9;
+    color: white;
+}
+
+.classes-primary:hover {
+    background: #2443b8;
+}
+
+.classes-secondary {
+    background: white;
+    color: #202020;
+}
+
+.classes-secondary:hover {
+    background: #f0f2fa;
+}
+
+.classes-danger {
+    background: #c62828;
+    color: white;
+}
+
+.classes-danger:hover {
+    background: #a61e1e;
+}
+
+.classes-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.classes-plus {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.classes-button:focus-visible,
+.classes-tab:focus-visible,
+.class-menu-toggle:focus-visible,
+.class-menu-item:focus-visible,
+.classes-close-button:focus-visible {
+    outline: 3px solid #3155d9;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   Summary Cards
+========================================== */
+
+.classes-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.class-summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 125px;
+    padding: 20px;
+    border: 2px solid #202020;
+    border-radius: 15px;
+    box-shadow: 3px 3px 0 #202020;
+}
+
+.summary-blue {
+    background: #dce8ff;
+}
+
+.summary-green {
+    background: #d8f8ee;
+}
+
+.summary-yellow {
+    background: #fff1a8;
+}
+
+.summary-purple {
+    background: #eadfff;
+}
+
+.summary-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.class-summary-card strong {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   Class Collection
+========================================== */
+
+.classes-collection {
+    padding: 24px;
+    background: white;
+    border: 2px solid #202020;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.classes-navigation {
+    display: flex;
+    gap: 20px;
+    border-bottom: 2px solid #e4e6ef;
+    margin-bottom: 24px;
+}
+
+.classes-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 4px;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    color: #626777;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.classes-tab.active {
+    color: #3155d9;
+    border-bottom-color: #3155d9;
+}
+
+.classes-tab span {
+    min-width: 25px;
+    padding: 3px 7px;
+    border-radius: 20px;
+    background: #eceef5;
+    text-align: center;
+    font-size: 12px;
+}
+
+.classes-tab.active span {
+    background: #dce8ff;
+    color: #3155d9;
+}
+
+
+/* ==========================================
+   Search and Sort
+========================================== */
+
+.classes-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.classes-search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.classes-search-wrapper svg {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #666b79;
+    pointer-events: none;
+}
+
+.classes-search-wrapper input,
+.classes-toolbar select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 15px;
+    background: white;
+    border: 1.5px solid #c8cbd5;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    color: #202020;
+}
+
+.classes-search-wrapper input {
+    padding-left: 44px;
+}
+
+.classes-toolbar select {
+    width: 210px;
+    cursor: pointer;
+}
+
+.classes-search-wrapper input:focus,
+.classes-toolbar select:focus,
+.classes-dialog input[type="text"]:focus {
+    outline: 2px solid #3155d9;
+    outline-offset: 1px;
+}
+
+.classes-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.classes-results-heading h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.classes-results-heading span {
+    font-size: 13px;
+    color: #666b79;
+}
+
+
+/* ==========================================
+   Class Cards
+========================================== */
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.class-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: white;
+    border: 2px solid #202020;
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 #202020;
+}
+
+.class-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    background: #d8f8ee;
+    border-bottom: 2px solid #202020;
+    border-radius: 12px 12px 0 0;
+}
+
+.class-card.archived .class-card-header {
+    background: #e9eaf0;
+}
+
+.class-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: white;
+    border: 1.5px solid #202020;
+    border-radius: 10px;
+}
+
+.class-card-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.class-card-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.class-card-heading h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.class-card-role {
+    color: #525866;
+    font-size: 12px;
+}
+
+.class-card-body {
+    flex: 1;
+    padding: 18px;
+}
+
+.class-card-stat {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    font-size: 13px;
+}
+
+.class-card-stat:last-child {
+    margin-bottom: 0;
+}
+
+.class-card-stat svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #626777;
+}
+
+.class-card-stat strong {
+    margin-left: auto;
+}
+
+.class-card-footer {
+    padding: 15px 18px 18px;
+    border-top: 1px solid #e4e6ef;
+}
+
+.class-card-footer .classes-button {
+    width: 100%;
+}
+
+.class-card-date {
+    display: block;
+    margin-bottom: 13px;
+    color: #666b79;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   Class Management Menu
+========================================== */
+
+.class-menu-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.class-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 34px;
+    padding: 4px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #202020;
+    cursor: pointer;
+}
+
+.class-menu-toggle:hover,
+.class-menu-toggle[aria-expanded="true"] {
+    background: white;
+    border-color: #202020;
+}
+
+.class-menu-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+.class-menu {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    width: 205px;
+    padding: 6px;
+    background: white;
+    border: 2px solid #202020;
+    border-radius: 10px;
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, .14);
+    z-index: 30;
+}
+
+.class-card.menu-open {
+    z-index: 20;
+}
+
+.class-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #202020;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.class-menu-item:hover {
+    background: #edf1ff;
+}
+
+.class-menu-item svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.class-menu-item.danger {
+    color: #c62828;
+}
+
+.class-menu-item.danger:hover {
+    background: #fff0f0;
+}
+
+.class-menu-divider {
+    height: 1px;
+    background: #e0e2ea;
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   Empty State and Feedback
+========================================== */
+
+.classes-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    border: 2px dashed #d0d5e4;
+    border-radius: 12px;
+    background: #f8f9ff;
+}
+
+.classes-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: #dce8ff;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    color: #3155d9;
+}
+
+.classes-empty-icon svg {
+    width: 35px;
+    height: 35px;
+}
+
+.classes-empty-state h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+}
+
+.classes-empty-state p {
+    max-width: 440px;
+    margin: 0 0 22px;
+    color: #666b79;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.classes-status {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    background: #e1f8ec;
+    border: 1px solid #84c9a0;
+    border-radius: 8px;
+    color: #205c36;
+    font-size: 13px;
+}
+
+.classes-status.error {
+    background: #fff0f0;
+    border-color: #e2a0a0;
+    color: #a61e1e;
+}
+
+
+/* ==========================================
+   Dialogs
+========================================== */
+
+.classes-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(540px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    padding: 0;
+    margin: auto;
+    overflow: auto;
+    border: 2px solid #202020;
+    border-radius: 16px;
+    background: white;
+    color: #202020;
+    font-family: inherit;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, .25);
+}
+
+.classes-dialog::backdrop {
+    background: rgba(22, 28, 45, .55);
+}
+
+.classes-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    background: #fff1a8;
+    border-bottom: 2px solid #202020;
+}
+
+.classes-dialog-header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.classes-close-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #202020;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.classes-close-button:hover {
+    background: rgba(0, 0, 0, .08);
+}
+
+.classes-dialog-content {
+    padding: 24px;
+}
+
+.classes-dialog-content p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.classes-dialog-content label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.required-mark {
+    color: #c62828;
+}
+
+.classes-dialog input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px solid #c8cbd5;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+}
+
+.class-name-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 30px;
+    padding-top: 7px;
+}
+
+.class-name-error {
+    color: #c62828;
+    font-size: 12px;
+}
+
+#class-name-counter {
+    margin-left: auto;
+    color: #666b79;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.classes-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   Management Dialog Content
+========================================== */
+
+.management-warning {
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1.5px solid #c62828;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #a61e1e;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.management-class-summary {
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1px solid #d6d9e5;
+    border-radius: 9px;
+    background: #f5f7ff;
+}
+
+.management-class-summary h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.management-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.management-report-section {
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1.5px solid #e1c458;
+    border-radius: 9px;
+    background: #fff9dc;
+}
+
+.management-report-section h3 {
+    margin: 0 0 9px;
+    font-size: 15px;
+}
+
+.management-report-section p {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#management-report-status {
+    margin: 8px 0 0;
+    font-size: 12px;
+}
+
+.management-delete-confirmation label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.management-delete-confirmation input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #c62828;
+}
+
+
+/* ==========================================
+   Responsive Layout
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .classes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .classes-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .classes-page-header {
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .classes-page-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .classes-page-header > .classes-button {
+        width: 100%;
+    }
+
+    .classes-summary {
+        gap: 12px;
+    }
+
+    .class-summary-card {
+        padding: 15px;
+        min-height: 105px;
+    }
+
+    .summary-label {
+        font-size: 12px;
+    }
+
+    .class-summary-card strong {
+        font-size: 28px;
+    }
+
+    .classes-collection {
+        padding: 16px;
+    }
+
+    .classes-navigation {
+        gap: 12px;
+    }
+
+    .classes-tab {
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .classes-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .classes-toolbar select {
+        width: 100%;
+    }
+
+    .classes-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .classes-dialog-content {
+        padding: 18px;
+    }
+
+    .classes-dialog-actions .classes-button {
+        flex: 1;
+    }
+
+}

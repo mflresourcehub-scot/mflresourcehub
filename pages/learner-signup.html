@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pupil Registration | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/register.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="auth-page">
+
+        <section class="auth-card register-card">
+
+            <!-- Pupil Icon -->
+
+            <div class="auth-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    <path d="M22 10v7"/>
+
+                </svg>
+
+            </div>
+
+            <!-- Heading -->
+
+            <h1>Create a Pupil Account</h1>
+
+            <p class="auth-intro">
+                Join MFL Resource Hub for free.
+            </p>
+
+            <!-- Registration Form -->
+
+            <form class="auth-form" id="registration-form">
+
+                <!-- First Name -->
+
+                <div class="form-group">
+
+                    <label for="first-name">
+                        First name
+                    </label>
+
+                    <input type="text"
+                           id="first-name"
+                           placeholder="Enter your first name"
+                           autocomplete="given-name"
+                           maxlength="80"
+                           required>
+
+                </div>
+
+                <!-- Surname -->
+
+                <div class="form-group">
+
+                    <label for="surname">
+                        Surname
+                    </label>
+
+                    <input type="text"
+                           id="surname"
+                           placeholder="Enter your surname"
+                           autocomplete="family-name"
+                           maxlength="80"
+                           required>
+
+                </div>
+
+                <!-- Username -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           placeholder="Choose a username"
+                           autocomplete="username"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           minlength="3"
+                           maxlength="30"
+                           required>
+
+                    <p class="password-hint">
+                        Choose a username that you will remember.
+                        Avoid using personal information.
+                    </p>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="15"
+                           required>
+
+                    <p class="password-hint">
+                        Use at least 15 characters.
+                    </p>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm password
+                    </label>
+
+                    <input type="password"
+                           id="confirm-password"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- Age Confirmation -->
+
+                <div class="terms-group">
+
+                    <input type="checkbox"
+                           id="age-confirmation"
+                           required>
+
+                    <label for="age-confirmation">
+
+                        I confirm that I am aged 13 or older.
+
+                    </label>
+
+                </div>
+
+                <!-- Terms and Conditions -->
+
+                <div class="terms-group">
+
+                    <input type="checkbox"
+                           id="terms"
+                           required>
+
+                    <label for="terms">
+
+                        I agree to the
+
+                        <button type="button"
+                                class="legal-link"
+                                onclick="showLegalMessage('Terms and Conditions')">
+                            Terms and Conditions.
+                        </button>
+
+                    </label>
+
+                </div>
+
+                <!-- Privacy Notice -->
+
+                <p class="privacy-text">
+
+                    Find out how we keep your information
+                    safe in our
+
+                    <button type="button"
+                            class="legal-link"
+                            onclick="showLegalMessage('Privacy Notice')">
+                        Privacy Notice.
+                    </button>
+
+                </p>
+
+                <!-- Submit Button -->
+
+                <button type="submit"
+                        class="btn auth-submit">
+
+                    Create a Free Account
+
+                </button>
+
+                <!-- Feedback -->
+
+                <p id="registration-message"
+                   class="auth-message"
+                   role="status"
+                   hidden>
+                </p>
+
+            </form>
+
+            <!-- Existing Account -->
+
+            <div class="auth-divider"></div>
+
+            <div class="auth-register">
+
+                <p>Already have an account?</p>
+
+                <a href="learner-login.html">
+                    Sign in
+                </a>
+
+            </div>
+
+            <!-- Back Link -->
+
+            <a href="signup.html" class="back-link">
+
+                ← Choose a different account type
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const form =
+            document.getElementById("registration-form");
+
+        const message =
+            document.getElementById("registration-message");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const firstName =
+                document.getElementById("first-name").value.trim();
+
+            const surname =
+                document.getElementById("surname").value.trim();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirm-password").value;
+
+            message.hidden = false;
+
+            message.className =
+                "auth-message error-message";
+
+            if (!firstName || !surname) {
+
+                message.textContent =
+                    "Please enter your first name and surname.";
+
+                return;
+
+            }
+
+            if (username.length < 3) {
+
+                message.textContent =
+                    "Your username must contain at least 3 characters.";
+
+                return;
+
+            }
+
+            if (password !== confirmPassword) {
+
+                message.textContent =
+                    "Your passwords do not match.";
+
+                return;
+
+            }
+
+            message.textContent =
+                "This is a demonstration. No account has been created.";
+
+            message.className =
+                "auth-message";
+
+            form.reset();
+
+        });
+
+        function showLegalMessage(documentName) {
+
+            message.textContent =
+                documentName +
+                " will be available before the website launches.";
+
+            message.className =
+                "auth-message";
+
+            message.hidden = false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

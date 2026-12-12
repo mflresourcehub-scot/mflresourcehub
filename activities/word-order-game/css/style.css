@@ -1,0 +1,348 @@
+
+/* ==========================================
+   MFL RESOURCE HUB
+   Word Order Activity
+========================================== */
+
+/* ==========================================
+   Question and English Clue
+========================================== */
+
+.word-order-question {
+    margin-bottom: 30px;
+}
+
+.instruction-text {
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.english-clue {
+    padding: 22px;
+    background: #e6edff;
+    border: 2px solid #9bb1f5;
+    border-left: 6px solid var(--primary);
+    border-radius: 12px;
+    color: var(--primary-dark);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Section Headings
+========================================== */
+
+.word-order-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.word-order-section-heading h2 {
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.word-order-section-heading span {
+    color: #64748b;
+    font-size: .75rem;
+}
+
+.word-bank-heading {
+    margin-top: 25px;
+}
+
+/* ==========================================
+   Answer Area
+========================================== */
+
+.answer-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 115px;
+    padding: 18px;
+    background: #f5f7ff;
+    border: 2px dashed #9bb1f5;
+    border-radius: 14px;
+}
+
+#answer-placeholder {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    color: #64748b;
+    font-size: .9rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+.answer-sentence {
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    min-height: 65px;
+    padding: 8px 3px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9bb1f5 #f5f7ff;
+}
+
+.answer-area.drag-over {
+    background: #e6edff;
+    border-color: var(--primary);
+}
+
+.answer-area.answer-correct {
+    background: #d8f8ee;
+    border-color: #85cdb7;
+    border-style: solid;
+}
+
+.answer-area.answer-incorrect {
+    background: #fff5f6;
+    border-color: #eaa0b2;
+}
+
+/* ==========================================
+   Word Bank
+========================================== */
+
+.word-bank {
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-height: 90px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9bb1f5 #f8fafc;
+}
+
+/* ==========================================
+   Individual Word Tiles
+========================================== */
+
+.word {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    min-height: 46px;
+    padding: 10px 14px;
+
+    background: #e2e8f0;
+    border: 2px solid #cbd5e1;
+    border-radius: 9px;
+
+    color: #172033;
+
+    font-family: inherit;
+    font-size: clamp(.8rem, 1.1vw, 1rem);
+    font-weight: 700;
+
+    white-space: nowrap;
+    user-select: none;
+    touch-action: none;
+
+    cursor: grab;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .08);
+}
+
+.word:hover:not(:disabled) {
+    filter: brightness(.97);
+}
+
+.word:active:not(:disabled) {
+    cursor: grabbing;
+}
+
+.word:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+/* ==========================================
+   Grammar Colour Coding
+   Bright Colour Palette
+========================================== */
+
+/* Time phrases — Bright Blue */
+
+.word.time-phrase {
+    background: #63b4fa;
+    border-color: #2585d4;
+}
+
+/* Helping verbs — Orange */
+
+.word.helping-verb {
+    background: #ffb454;
+    border-color: #df8a20;
+}
+
+/* Past participles — Turquoise */
+
+.word.past-participle {
+    background: #2dd4bf;
+    border-color: #0d9e8c;
+}
+
+/* Pronouns — Purple */
+
+.word.pronoun {
+    background: #d69af5;
+    border-color: #a85bd5;
+}
+
+/* Nouns — Bright Green */
+
+.word.noun {
+    background: #4ade80;
+    border-color: #23ad55;
+}
+
+/* Articles — Lime Green */
+
+.word.article,
+.word.possessive-article {
+    background: #a3e635;
+    border-color: #78b51d;
+}
+
+/* Prepositions — Sunshine Yellow */
+
+.word.preposition {
+    background: #ffe066;
+    border-color: #d6b52c;
+}
+
+/* Places — Bright Pink */
+
+.word.place {
+    background: #ff91b5;
+    border-color: #de5686;
+}
+
+/* Adjectives — Lavender */
+
+.word.adjective {
+    background: #b8a4ff;
+    border-color: #8870d9;
+}
+
+/* Verbs — Aqua */
+
+.word.verb {
+    background: #67e8f9;
+    border-color: #22b8cf;
+}
+
+/* Adverbs — Coral */
+
+.word.adverb {
+    background: #ff9b85;
+    border-color: #e16d54;
+}
+
+/* ==========================================
+   Optional Neutral Colour Mode
+========================================== */
+
+.game-container.no-colour-coding .word {
+    background: #e6edff;
+    border-color: #9bb1f5;
+}
+
+/* ==========================================
+   Dragging State
+========================================== */
+
+.word.dragging {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    margin: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+    user-select: none;
+    cursor: grabbing;
+}
+
+.drag-placeholder {
+    flex: 0 0 auto;
+    min-height: 44px;
+    background: #e6edff;
+    border: 2px dashed var(--primary);
+    border-radius: 9px;
+}
+
+/* ==========================================
+   Hint Formatting
+========================================== */
+
+.feedback-panel.activity-feedback-hint {
+    text-align: left;
+}
+
+.hint-heading {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.hint-line {
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+/* ==========================================
+   Responsive Design
+========================================== */
+
+@media (max-width: 760px) {
+
+    .english-clue {
+        padding: 16px;
+    }
+
+    .answer-area {
+        min-height: 100px;
+        padding: 10px;
+    }
+
+    .word-bank {
+        padding: 10px;
+    }
+
+    .word {
+        padding: 9px 12px;
+        font-size: .85rem;
+        min-height: 42px;
+    }
+
+    .answer-sentence,
+    .word-bank {
+        gap: 7px;
+    }
+
+    .word-order-section-heading span {
+        font-size: .7rem;
+    }
+
+}

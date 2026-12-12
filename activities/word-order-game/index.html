@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Word Order | MFL Resource Hub</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <link rel="stylesheet" href="../../css/activity.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="activity-page">
+
+    <!-- Activity Header -->
+
+    <header class="activity-header">
+
+        <a href="../../index.html"
+           class="activity-brand">
+
+            <span class="activity-brand-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 6C8 3 4 4 3 5v15c3-2 6-2 9 0"/>
+                    <path d="M12 6c4-3 8-2 9-1v15c-3-2-6-2-9 0"/>
+                    <path d="M12 6v14"/>
+
+                </svg>
+
+            </span>
+
+            MFL Resource Hub
+
+        </a>
+
+        <button type="button"
+                id="exit-button"
+                class="activity-exit">
+
+            ✕ Exit Activity
+
+        </button>
+
+    </header>
+
+
+    <!-- Main Activity -->
+
+    <main class="activity-main">
+
+        <!-- Activity Heading -->
+
+        <section class="activity-heading">
+
+            <div class="activity-heading-content">
+
+                <div class="activity-tags">
+
+                    <span id="language-tag"
+                          class="activity-tag">
+                        German
+                    </span>
+
+                    <span id="qualification-tag"
+                          class="activity-tag">
+                        National 5
+                    </span>
+
+                </div>
+
+                <h1 id="game-title">
+                    Past Holidays
+                </h1>
+
+                <p id="activity-subtitle"
+                   class="activity-subtitle">
+                    Word Order
+                </p>
+
+            </div>
+
+
+            <div class="activity-statistics">
+
+                <div class="activity-statistic activity-statistic-yellow">
+
+                    <span class="activity-statistic-label">
+                        Completed
+                    </span>
+
+                    <span id="score-value"
+                          class="activity-statistic-value">
+                        0/0
+                    </span>
+
+                </div>
+
+                <div class="activity-statistic">
+
+                    <span class="activity-statistic-label">
+                        Time
+                    </span>
+
+                    <span id="timer-value"
+                          class="activity-statistic-value">
+                        00:00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Progress Bar -->
+
+        <section class="activity-progress">
+
+            <div class="activity-progress-information">
+
+                <span id="progress-text"
+                      class="progress-text">
+                </span>
+
+                <span id="progress-percentage">
+                    0% complete
+                </span>
+
+            </div>
+
+            <div id="progress-track"
+                 class="activity-progress-track"
+                 role="progressbar"
+                 aria-label="Activity completion"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="progress-fill"
+                     class="activity-progress-fill">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Word Order Game -->
+
+        <section id="game-container"
+                 class="game-container activity-panel">
+
+            <div class="word-order-question">
+
+                <p id="instruction-text"
+                   class="instruction-text">
+
+                    Translate the sentence into German.
+
+                </p>
+
+                <p id="english-clue"
+                   class="english-clue">
+
+                    English sentence goes here.
+
+                </p>
+
+            </div>
+
+
+            <!-- Answer Area -->
+
+            <div class="word-order-section-heading">
+
+                <h2>Your Answer</h2>
+
+                <span>Arrange the words in the correct order</span>
+
+            </div>
+
+            <div id="answer-area"
+                 class="answer-area">
+
+                <p id="answer-placeholder">
+                    Drop words here.
+                </p>
+
+                <div id="answer-sentence"
+                     class="answer-sentence sortable-list">
+                </div>
+
+            </div>
+
+
+            <!-- Word Bank -->
+
+            <div class="word-order-section-heading word-bank-heading">
+
+                <h2>Word Bank</h2>
+
+                <span>Drag or select a word</span>
+
+            </div>
+
+            <div id="word-bank"
+                 class="word-bank sortable-list">
+            </div>
+
+
+            <!-- Activity Buttons -->
+
+            <div class="button-row activity-button-row">
+
+                <button type="button"
+                        id="reset-button"
+                        class="activity-button activity-button-secondary">
+
+                    Reset
+
+                </button>
+
+                <button type="button"
+                        id="check-button"
+                        class="activity-button activity-button-primary">
+
+                    Check Answer
+
+                </button>
+
+                <button type="button"
+                        id="hint-button"
+                        class="activity-button activity-button-hint hidden">
+
+                    Hint
+
+                </button>
+
+                <button type="button"
+                        id="next-button"
+                        class="activity-button activity-button-blue hidden">
+
+                    Next →
+
+                </button>
+
+            </div>
+
+
+            <!-- Feedback -->
+
+            <div id="feedback-panel"
+                 class="feedback-panel activity-feedback"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+
+        <!-- Completion Screen -->
+
+        <section id="completion-panel"
+                 class="activity-panel activity-completion hidden">
+
+            <div class="activity-completion-icon">
+                🏆
+            </div>
+
+            <h2>Well done!</h2>
+
+            <p>You have completed this activity.</p>
+
+            <div class="activity-summary-grid">
+
+                <div class="activity-summary-card">
+
+                    <strong id="summary-completed">0/0</strong>
+
+                    <span>Questions completed</span>
+
+                </div>
+
+                <div class="activity-summary-card">
+
+                    <strong id="summary-accuracy">0%</strong>
+
+                    <span>First-try accuracy</span>
+
+                </div>
+
+                <div class="activity-summary-card">
+
+                    <strong id="summary-time">00:00</strong>
+
+                    <span>Total time</span>
+
+                </div>
+
+                <div class="activity-summary-card">
+
+                    <strong id="summary-attempts">0</strong>
+
+                    <span>Total attempts</span>
+
+                </div>
+
+                <div class="activity-summary-card">
+
+                    <strong id="summary-hints">0</strong>
+
+                    <span>Hints used</span>
+
+                </div>
+
+            </div>
+
+            <div class="activity-button-row">
+
+                <button type="button"
+                        id="play-again-button"
+                        class="activity-button activity-button-primary">
+
+                    Play Again
+
+                </button>
+
+                <button type="button"
+                        id="completion-exit-button"
+                        class="activity-button activity-button-secondary">
+
+                    Exit Activity
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Activity Scripts -->
+
+    <script src="js/data/past-holidays.js"></script>
+
+    <script src="js/drag-engine.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
